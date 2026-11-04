@@ -6,3 +6,6 @@
 /radar
 *.bak
 digests/*.generated.txt
+
+# Mermaid checker dependencies
+node_modules/

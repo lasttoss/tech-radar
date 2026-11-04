@@ -4,7 +4,7 @@ IMAGE ?= golang:1.25
 CACHE ?= techradar-gocache
 RUN   := docker run --rm -v $(PWD):/app -v $(CACHE):/go -w /app $(IMAGE)
 
-.PHONY: help demo demo-closed test coverage lint build image up down logs record digest chart send
+.PHONY: diagrams-check  help demo demo-closed test coverage lint build image up down logs record digest chart send
 
 help:
 	@echo "make demo         full pipeline on recorded signals, prints what it would send"
@@ -86,3 +86,7 @@ digest:
 send:
 	@test -f .env || { echo "copy .env.example to .env and fill it in first"; exit 1; }
 	@docker run --rm --env-file .env -v $(PWD):/app -v $(CACHE):/go -w /app $(IMAGE) go run ./cmd/radar --send
+
+diagrams-check: ## Parse every Mermaid diagram (a broken one only shows up as an error box on GitHub)
+	@cd tools/mermaid-check && npm ci --silent --no-audit --no-fund && node check.mjs
+
