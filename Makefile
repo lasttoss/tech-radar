@@ -1,3 +1,7 @@
+.PHONY: verify
+verify:            ## preflight + test gate (chạy trước khi báo done)
+	@bash scripts/verify.sh
+
 # Everything runs in a container so a fresh clone works on a machine with no Go
 # installed: that is the difference between a repository and a screenshot.
 IMAGE ?= golang:1.25
